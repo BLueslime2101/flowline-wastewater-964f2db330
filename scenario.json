@@ -1,0 +1,61 @@
+{
+  "name": "Flowline Wastewater",
+  "purpose": "Forecast handover dates for a pump station upgrade.",
+  "rule": "Enter whole days and space-separated predecessor IDs. Compare the critical path to a 12-day handover.",
+  "fields": {
+    "id": "[A-Za-z][A-Za-z0-9_-]{0,39}",
+    "days": 3650,
+    "after": "[A-Za-z0-9_ -]{0,240}"
+  },
+  "sample": [
+    {
+      "id": "Delivery",
+      "days": 5,
+      "after": ""
+    },
+    {
+      "id": "Survey",
+      "days": 3,
+      "after": ""
+    },
+    {
+      "id": "Install",
+      "days": 4,
+      "after": "Survey Delivery"
+    },
+    {
+      "id": "Inspection",
+      "days": 2,
+      "after": "Install"
+    },
+    {
+      "id": "Handover",
+      "days": 1,
+      "after": "Inspection"
+    }
+  ],
+  "limit": 12,
+  "baseline": 12,
+  "change": {
+    "days": 7
+  },
+  "alternative": 14,
+  "features": [
+    "Calculates start dates, finish dates and slack across parallel construction tasks.",
+    "Rejects missing predecessors and cycles before saving schedule comparisons."
+  ],
+  "question": "Why use two graph passes?",
+  "answer": "The forward pass finds the earliest finishes. Walking backward computes the latest allowable finishes and reveals zero-slack tasks.",
+  "topics": [
+    "construction",
+    "critical-path",
+    "scheduling"
+  ],
+  "kind": "water",
+  "stack": [
+    "Python",
+    "SQLite",
+    "JavaScript",
+    "Docker"
+  ]
+}

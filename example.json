@@ -1,0 +1,27 @@
+[
+  {
+    "id": "Delivery",
+    "days": 5,
+    "after": ""
+  },
+  {
+    "id": "Survey",
+    "days": 3,
+    "after": ""
+  },
+  {
+    "id": "Install",
+    "days": 4,
+    "after": "Survey Delivery"
+  },
+  {
+    "id": "Inspection",
+    "days": 2,
+    "after": "Install"
+  },
+  {
+    "id": "Handover",
+    "days": 1,
+    "after": "Inspection"
+  }
+]
